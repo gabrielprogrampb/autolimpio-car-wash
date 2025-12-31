@@ -1,9 +1,26 @@
+// =============================================================================
+// ServicesSection.tsx - Sección de Servicios
+// =============================================================================
+// Descripción: Muestra todos los servicios disponibles en el car wash.
+// Cada servicio se presenta en una tarjeta con icono, descripción y precio.
+// 
+// Servicios incluidos:
+// - Lavado a Presión
+// - Aspirado Profundo
+// - Cera Protectora
+// - Espuma Activa
+// =============================================================================
 
 import React from 'react';
-import ServiceCard from './ServiceCard';
-import { WaterDropIcon, VacuumIcon, WaxIcon, CarWashIcon } from './icons';
+import ServiceCard from './ServiceCard'; // Componente de tarjeta individual
+import { WaterDropIcon, VacuumIcon, WaxIcon, CarWashIcon } from './icons'; // Iconos SVG
 
+/**
+ * Componente ServicesSection
+ * Renderiza una grilla de tarjetas con los servicios ofrecidos
+ */
 const ServicesSection: React.FC = () => {
+    // Definición de los servicios disponibles
     const services = [
         {
             icon: <WaterDropIcon />,
@@ -34,7 +51,12 @@ const ServicesSection: React.FC = () => {
     return (
         <section id="servicios" className="py-20 bg-gray-50">
             <div className="container mx-auto px-6 text-center">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12">Nuestros Servicios</h2>
+                {/* Título de la sección */}
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12">
+                    Nuestros Servicios
+                </h2>
+
+                {/* Grilla de tarjetas de servicios - Responsiva */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {services.map((service, index) => (
                         <ServiceCard
